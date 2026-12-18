@@ -1,1 +1,10 @@
 manifest.webmanifest
+{
+  "name": "رحاب الإسلام",
+  "short_name": "رحاب الإسلام",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#d4af37"
+}
