@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="رحاب الإسلام - القرآن والأذكار والأدعية والسبحة">
+<link rel="manifest" href="manifest.webmanifest">
+<title>رحاب الإسلام</title>
+<style>
+:root{--green:#d8b66a;--green2:#b89445;--gold:#e4c779;--cream:#111111;--ink:#f4eddd;--muted:#b9ad91;--card:#1d1b18;--line:#403827}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,"Noto Naskh Arabic",Arial,sans-serif}
+header{background:linear-gradient(145deg,#080808,#292319);color:#f7edda;padding:28px 20px 24px;border-radius:0 0 28px 28px;box-shadow:0 5px 18px #153c3020}
+.brand{text-align:center}.brand .crescent{font-size:28px;color:var(--gold)}h1{margin:6px 0;font-size:28px;letter-spacing:.3px}.tag{color:#d8c69b;font-size:13px}
+main{max-width:760px;margin:auto;padding:18px 15px 100px}.welcome{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 16px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{border:1px solid var(--line);background:var(--card);border-radius:17px;padding:17px 13px;text-align:center;cursor:pointer;min-height:116px;color:var(--ink);font:inherit;box-shadow:0 3px 10px #00000050}
+.tile:active{transform:scale(.98)}.tile .ico{font-size:27px;display:block;margin-bottom:8px}.tile strong{font-size:16px}.tile small{display:block;color:var(--muted);margin-top:5px}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px;line-height:2}
+.panel.active{display:block}.panel h2{margin:0 0 12px;color:var(--green);font-size:21px}
+.back{border:0;background:#30291d;color:var(--gold);padding:9px 14px;border-radius:12px;font:inherit;margin-bottom:12px}
+.item{border-bottom:1px solid var(--line);padding:13px 0}.item:last-child{border:0}.arabic{font-size:21px;line-height:2.1;color:#f2dfb2}.source{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.btn{border:0;border-radius:12px;background:var(--green2);color:white;padding:11px 16px;font:inherit;cursor:pointer}.btn.secondary{background:#30291d;color:var(--gold)}
+.counter{text-align:center;padding:20px}.count{font-size:60px;color:var(--green);font-weight:bold;margin:15px}.round{width:155px;height:155px;border-radius:50%;border:8px solid #b89445;background:#211d16;color:#f0d58e;font-size:22px;font-weight:bold}
+.note{font-size:13px;color:var(--muted);line-height:1.8;background:#28241d;border-radius:12px;padding:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:28px 0 10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#171614;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:var(--gold);font:inherit;font-size:12px;padding:4px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="crescent">☾</div><h1>رحاب الإسلام</h1><div class="tag">رفيقك إلى الخير في كل وقت</div></div></header>
+<main>
+<div class="welcome"><strong>السلام عليكم ورحمة الله وبركاته 🌿</strong><br>أهلاً بك في رحاب الإسلام. اختاري القسم الذي تريدينه، ويمكنك استخدام الأذكار والسبحة دون اتصال بالإنترنت بعد تثبيت التطبيق.</div>
+<div id="home" class="grid">
+<button class="tile" onclick="show('quran')"><span class="ico">📖</span><strong>القرآن الكريم</strong><small>قراءة سور مختارة</small></button>
+<button class="tile" onclick="show('morning')"><span class="ico">🌅</span><strong>أذكار الصباح</strong><small>حصن يومك بالذكر</small></button>
+<button class="tile" onclick="show('evening')"><span class="ico">🌙</span><strong>أذكار المساء</strong><small>أذكار المساء</small></button>
+<button class="tile" onclick="show('dua')"><span class="ico">🤲</span><strong>أدعية</strong><small>أدعية مختارة</small></button>
+<button class="tile" onclick="show('tasbeeh')"><span class="ico">📿</span><strong>السبحة الإلكترونية</strong><small>عداد تسبيح</small></button>
+<button class="tile" onclick="show('videos')"><span class="ico">🎥</span><strong>فيديوهاتي</strong><small>ملفات فيديو محفوظة</small></button>
+</div>
+<section id="quran" class="panel"><button class="back" onclick="home()">← الرئيسية</button><h2>القرآن الكريم</h2>
+<div class="note">هذه نسخة تجريبية أولى تحتوي على سور مختارة فقط. لن نضيف المصحف كاملاً إلا من نص موثوق ومراجع، مع إبقاء النص كما هو دون تعديل.</div>
+<div class="item"><strong>سورة الفاتحة</strong><div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ</div></div>
+<div class="item"><strong>سورة الإخلاص</strong><div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ</div></div>
+<p class="source">لإضافة المصحف كاملاً سنستخدم نص مشروع تنزيل (Tanzil) مع إثبات المصدر وشروطه.</p><a href="https://tanzil.net" target="_blank" rel="noopener">مصدر النص القرآني: Tanzil</a>
+</section>
+<section id="morning" class="panel"><button class="back" onclick="home()">← الرئيسية</button><h2>أذكار الصباح</h2><div id="morningList"></div></section>
+<section id="evening" class="panel"><button class="back" onclick="home()">← الرئيسية</button><h2>أذكار المساء</h2><div id="eveningList"></div></section>
+<section id="dua" class="panel"><button class="back" onclick="home()">← الرئيسية</button><h2>أدعية مختارة</h2>
+<div class="item"><div class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div><div class="source">سورة البقرة، الآية 201</div></div>
+<div class="item"><div class="arabic">رَبِّ زِدْنِي عِلْمًا</div><div class="source">سورة طه، الآية 114</div></div>
+<div class="item"><div class="arabic">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ</div><div class="source">دعاء مأثور</div></div>
+</section>
+<section id="tasbeeh" class="panel"><button class="back" onclick="home()">← الرئيسية</button><h2>السبحة الإلكترونية</h2><div class="counter"><div>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div><div class="count" id="count">0</div><button class="round" onclick="increment()">تسبيح</button><div class="actions" style="justify-content:center"><button class="btn secondary" onclick="resetCount()">تصفير العداد</button></div></div></section>
+<section id="videos" class="panel"><button class="back" onclick="home()">← الرئيسية</button><h2>فيديوهاتي الإسلامية</h2><p>يمكن تشغيل الفيديوهات دون إنترنت إذا كانت ملفاتها محفوظة داخل التطبيق. أضيفي ملفات MP4 إلى مجلد <b>videos</b> في المشروع ثم أضيفيها هنا.</p><div class="note">لم نضمّن مقاطع جاهزة حتى لا نستخدم فيديوهات دون إذن أصحابها. يمكنك إضافة مقاطع تملكينها أو لديك إذن باستخدامها.</div><div id="videoList"></div></section>
+<footer>رحاب الإسلام • نسخة تجريبية أولى تعمل محلياً<br>نسأل الله القبول والنفع</footer>
+</main>
+<nav><button onclick="home()">🏠<br>الرئيسية</button><button onclick="show('quran')">📖<br>القرآن</button><button onclick="show('morning')">🌅<br>الأذكار</button><button onclick="show('tasbeeh')">📿<br>السبحة</button></nav>
+<script>
+const morning=[
+["أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.","مرة واحدة"],
+["اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.","مرة واحدة"],
+["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.","100 مرة"]
+];
+const evening=[
+["أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.","مرة واحدة"],
+["اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.","مرة واحدة"],
+["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.","100 مرة"]
+];
+function renderList(id,data){document.getElementById(id).innerHTML=data.map(x=>`<div class="item"><div class="arabic">${x[0]}</div><span class="source">${x[1]}</span></div>`).join("")}
+renderList("morningList",morning);renderList("eveningList",evening);
+function show(id){document.getElementById("home").style.display="none";document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0)}
+function home(){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));document.getElementById("home").style.display="grid";window.scrollTo(0,0)}
+let n=Number(localStorage.getItem("rihab_count")||0);function draw(){document.getElementById("count").textContent=n}function increment(){n++;localStorage.setItem("rihab_count",n);draw()}function resetCount(){n=0;localStorage.setItem("rihab_count",n);draw()}draw();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>
