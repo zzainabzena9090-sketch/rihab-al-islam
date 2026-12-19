@@ -17,6 +17,7 @@ main{max-width:760px;margin:auto;padding:12px}.card{background:var(--panel);bord
 h2{color:var(--gold);margin-top:0}.arabic{font-size:23px;text-align:center;line-height:2.1;color:#fff}
 small,.muted{color:var(--muted)}.hidden{display:none}.tasbih{text-align:center;font-size:46px;color:var(--gold);margin:12px}
 button{cursor:pointer}.count{font-size:22px;color:var(--gold)}
+#quranText{white-space:pre-wrap;text-align:right;font-size:22px;line-height:2.15}
 footer{text-align:center;color:#a99b6a;padding:22px}
 </style>
 </head>
@@ -31,9 +32,7 @@ footer{text-align:center;color:#a99b6a;padding:22px}
 <div class="card"><h2>ذكر اليوم</h2><p class="arabic">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p><p class="muted" style="text-align:center">ردديها واملئي وقتك بالذكر.</p></div>
 </section>
 <section id="quran" class="section hidden">
-<div class="card"><h2>سور قصيرة</h2><p class="muted">هذه نسخة أولية بسور مختارة، وليست المصحف كاملاً.</p>
-<h3>سورة الفاتحة</h3><p class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ</p>
-<h3>سورة الإخلاص</h3><p class="arabic">قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ</p></div>
+<div class="card"><h2>القرآن الكريم</h2><p class="muted">النص القرآني محفوظ داخل التطبيق بعد تحميله أول مرة.</p><div id="quranStatus" class="muted">جارٍ تحميل القرآن...</div><div id="quranText" class="arabic"></div></div>
 </section>
 <section id="adhkar" class="section hidden">
 <div class="card"><h2>أذكار الصباح والمساء</h2>
@@ -57,6 +56,18 @@ function show(id){document.querySelectorAll('.section').forEach(x=>x.classList.a
 let n=Number(localStorage.getItem('rihab-count')||0);document.getElementById('count').textContent=n;
 function inc(){n++;localStorage.setItem('rihab-count',n);document.getElementById('count').textContent=n}
 function resetCount(){n=0;localStorage.setItem('rihab-count',n);document.getElementById('count').textContent=n}
+async function loadQuran(){
+ const status=document.getElementById('quranStatus'), target=document.getElementById('quranText');
+ try{
+  const response=await fetch('./quran-simple%20(1).txt');
+  if(!response.ok) throw new Error('تعذر فتح ملف القرآن');
+  const text=await response.text();
+  const lines=text.split(/\r?\n/).filter(line=>line.trim());
+  target.textContent=lines.join('\n\n');
+  status.textContent='تم تحميل نص القرآن الكريم ('+lines.length+' سطراً).';
+ }catch(e){status.textContent='لم يتم تحميل ملف القرآن. تأكدي من وجود ملف quran-simple (1).txt بجانب index.html ثم افتحي التطبيق مع الإنترنت.';}
+}
+loadQuran();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 </script>
 </body></html>
