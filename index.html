@@ -1,73 +1,16 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#d4af37">
-<link rel="manifest" href="./manifest.webmanifest">
-<title>رحاب الإسلام</title>
-<style>
-:root{--gold:#d4af37;--bg:#080808;--panel:#171717;--muted:#c9b979}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-header{text-align:center;padding:28px 14px 18px;background:linear-gradient(160deg,#24200f,#080808);border-bottom:1px solid #5d4b18}
-h1{color:var(--gold);margin:0;font-size:30px}header p{color:#ddd;margin:5px 0}
-nav{display:flex;gap:8px;overflow:auto;padding:12px;position:sticky;top:0;background:#080808;z-index:2}
-nav button,.action{background:#211d10;color:var(--gold);border:1px solid #80691f;border-radius:12px;padding:10px 14px;font-size:15px}
-main{max-width:760px;margin:auto;padding:12px}.card{background:var(--panel);border:1px solid #3d3317;border-radius:16px;padding:16px;margin:12px 0}
-h2{color:var(--gold);margin-top:0}.arabic{font-size:23px;text-align:center;line-height:2.1;color:#fff}
-small,.muted{color:var(--muted)}.hidden{display:none}.tasbih{text-align:center;font-size:46px;color:var(--gold);margin:12px}
-button{cursor:pointer}.count{font-size:22px;color:var(--gold)}
-#quranText{white-space:pre-wrap;text-align:right;font-size:22px;line-height:2.15}
-footer{text-align:center;color:#a99b6a;padding:22px}
-</style>
-</head>
-<body>
-<header><h1>رحاب الإسلام</h1><p>طمأنينة للقلب وذكرٌ لله</p><small>يعمل دون إنترنت بعد فتحه وتحميله مرة واحدة</small></header>
-<nav>
-<button onclick="show('home')">الرئيسية</button><button onclick="show('quran')">القرآن</button><button onclick="show('adhkar')">الأذكار</button><button onclick="show('dua')">أدعية</button><button onclick="show('tasbih')">السبحة</button>
-</nav>
-<main>
-<section id="home" class="section">
-<div class="card"><h2>أهلاً بكِ في رحاب الإسلام</h2><p>اجعلي يومك عامراً بذكر الله، وابدئي بالقليل الدائم.</p></div>
-<div class="card"><h2>ذكر اليوم</h2><p class="arabic">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p><p class="muted" style="text-align:center">ردديها واملئي وقتك بالذكر.</p></div>
-</section>
-<section id="quran" class="section hidden">
-<div class="card"><h2>القرآن الكريم</h2><p class="muted">النص القرآني محفوظ داخل التطبيق بعد تحميله أول مرة.</p><div id="quranStatus" class="muted">جارٍ تحميل القرآن...</div><div id="quranText" class="arabic"></div></div>
-</section>
-<section id="adhkar" class="section hidden">
-<div class="card"><h2>أذكار الصباح والمساء</h2>
-<p class="arabic">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ</p>
-<p class="arabic">اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا</p>
-<p class="arabic">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
-<p class="arabic">أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</p></div>
-</section>
-<section id="dua" class="section hidden">
-<div class="card"><h2>أدعية مختارة</h2>
-<p class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p>
-<p class="arabic">رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي</p>
-<p class="arabic">اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي</p></div>
-</section>
-<section id="tasbih" class="section hidden">
-<div class="card" style="text-align:center"><h2>السبحة الإلكترونية</h2><div class="tasbih" id="count">0</div><p class="arabic">سُبْحَانَ اللَّهِ</p><button class="action" onclick="inc()">تسبيح</button> <button class="action" onclick="resetCount()">إعادة</button></div>
-</section>
-</main><footer>رحاب الإسلام · تقبّل الله طاعتكم</footer>
+<!doctype html><n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#d4af37"><link rel="manifest" href="./manifest.webmanifest"><title>رحاب الإسلام</title><style>
+:root{--g:#d4af37}*{box-sizing:border-box}body{margin:0;background:#080808;color:white;font-family:Tahoma,Arial;line-height:1.8}header{text-align:center;padding:24px;background:linear-gradient(160deg,#24200f,#080808);border-bottom:1px solid #5d4b18}h1,h2{color:var(--g)}nav{display:flex;gap:7px;overflow:auto;padding:12px;background:#080808;position:sticky;top:0}button{background:#211d10;color:var(--g);border:1px solid #80691f;border-radius:12px;padding:10px;font-size:15px}main{max-width:760px;margin:auto;padding:12px}.card{background:#171717;border:1px solid #3d3317;border-radius:16px;padding:16px;margin:12px 0}.arabic{font-size:22px;text-align:center;line-height:2.2}.hidden{display:none}.muted{color:#c9b979}#quranText{white-space:pre-wrap;text-align:justify;line-height:2.2;font-size:22px}
+</style></head><body><header><h1>رحاب الإسلام</h1><p>طمأنينة للقلب وذكرٌ لله</p></header><nav><button onclick="show('home')">الرئيسية</button><button onclick="show('quran')">القرآن الكريم</button><button onclick="show('adhkar')">الأذكار</button><button onclick="show('dua')">أدعية</button><button onclick="show('tasbih')">السبحة</button></nav><main>
+<section id="home" class="section"><div class="card"><h2>أهلاً بكِ في رحاب الإسلام</h2><p>اجعلي يومك عامراً بذكر الله.</p><p class="arabic">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p></div></section>
+<section id="quran" class="section hidden"><div class="card"><h2>القرآن الكريم</h2><p id="quranStatus" class="muted">جارٍ تحميل القرآن...</p><div id="quranText" class="arabic"></div></div></section>
+<section id="adhkar" class="section hidden"><div class="card"><h2>أذكار الصباح والمساء</h2><p class="arabic">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ</p><p class="arabic">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p><p class="arabic">أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</p></div></section>
+<section id="dua" class="section hidden"><div class="card"><h2>أدعية مختارة</h2><p class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p><p class="arabic">رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي</p></div></section>
+<section id="tasbih" class="section hidden"><div class="card"><h2>السبحة الإلكترونية</h2><p id="count" class="arabic">0</p><button onclick="inc()">تسبيح</button><button onclick="resetCount()">إعادة</button></div></section>
+</main><footer style="text-align:center;color:#a99b6a;padding:20px">رحاب الإسلام · تقبّل الله طاعتكم</footer>
 <script>
-function show(id){document.querySelectorAll('.section').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
-let n=Number(localStorage.getItem('rihab-count')||0);document.getElementById('count').textContent=n;
-function inc(){n++;localStorage.setItem('rihab-count',n);document.getElementById('count').textContent=n}
-function resetCount(){n=0;localStorage.setItem('rihab-count',n);document.getElementById('count').textContent=n}
-async function loadQuran(){
- const status=document.getElementById('quranStatus'), target=document.getElementById('quranText');
- try{
-  const response=await fetch('./quran-simple%20(1).txt');
-  if(!response.ok) throw new Error('تعذر فتح ملف القرآن');
-  const text=await response.text();
-  const lines=text.split(/\r?\n/).filter(line=>line.trim());
-  target.textContent=lines.join('\n\n');
-  status.textContent='تم تحميل نص القرآن الكريم ('+lines.length+' سطراً).';
- }catch(e){status.textContent='لم يتم تحميل ملف القرآن. تأكدي من وجود ملف quran-simple (1).txt بجانب index.html ثم افتحي التطبيق مع الإنترنت.';}
-}
-loadQuran();
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
-</script>
-</body></html>
+function show(id){document.querySelectorAll('.section').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');scrollTo(0,0);if(id==='quran'&&!loaded)loadQuran()}
+let n=Number(localStorage.getItem('rihab-count')||0),loaded=false;document.getElementById('count').textContent=n;
+function inc(){n++;localStorage.setItem('rihab-count',n);document.getElementById('count').textContent=n}function resetCount(){n=0;localStorage.setItem('rihab-count',n);document.getElementById('count').textContent=n}
+async function loadQuran(){let s=document.getElementById('quranStatus'),t=document.getElementById('quranText');s.textContent='جارٍ تحميل المصحف...';try{let r=await fetch('./quran-simple%20(1).txt',{cache:'no-store'});if(!r.ok)throw Error(r.status);let v=await r.text(),a=v.split(/\\r?\\n/).filter(x=>x.trim());if(a.length<6000)throw Error('incomplete');t.textContent=a.join('\\n\\n');s.textContent='تم تحميل القرآن الكريم.';loaded=true}catch(e){s.textContent='تعذر تحميل ملف القرآن. تأكدي من وجود quran-simple (1).txt بجانب index.html.'}}
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
